@@ -1,0 +1,543 @@
+
+:root {
+    --color-principal: #000000;
+    --color-secundario: #3D3B3A;
+    --color-terciario: #FFFFFF;
+    --color-fondo-principal: #ECF5FF;
+    --color-fondo-secundario: #FAFAFA;
+    --color-fondo-terciario: #FFFFFF;
+    --color-fondo-footer: #000000;
+    --color-linea-bordes: #DDDDDD;
+    --color-fondo-boton: #0C6FFD;
+    --color-outline: yellow;
+    font-size: 20px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+}
+
+body {
+    background-color: var(--color-fondo-principal);
+}
+
+header {
+  background-color: var(--color-fondo-secundario);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+header h1{
+    order: 2;
+}
+header p {
+    order: 3;
+}
+header div + p {
+    order: 1;
+}
+header img {
+    width: 75px;
+    margin: 0 auto;
+}
+header nav {
+        padding: 1.5rem;
+        order: 4;
+}
+header nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+}
+
+header nav ul li {
+    display: inline;
+    padding: 0;
+    margin: 1rem;
+    border: 1px solid var(--color-secundario);
+    border-radius: 5px;
+}
+
+header nav ul li a {
+    display: inline-block;
+    padding: 1.5rem;
+
+}
+
+header nav ul li a:focus-visible {
+
+    background-color: var(--color-outline);
+    outline: 0.15em solid transparent;
+}
+
+/* Secciones */
+
+section {
+    background-color: var(--color-fondo-secundario);
+    margin: 2rem;
+    border: 1px solid var(--color-linea-bordes);
+    padding: 1rem;
+}
+
+h2 {
+    font-size: 4rem;
+    text-align: center;
+    padding: 1rem;
+    border-bottom: 2px solid var(--color-linea-bordes);
+}
+
+/* Programa */
+
+section[aria-labelledby='programa'] > *:not(h2) {
+  width: 80%;
+  margin: 0 auto;   
+  text-align: left; 
+  display: block;
+}
+
+details {
+  border: 1px solid var(--color-linea-bordes);
+  margin-block: .5rem;
+  padding-block: 1.5rem;
+  padding: 1.4rem;
+  background-color: var(--color-fondo-terciario);
+}
+details:first-of-type{
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+details:last-of-type{
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+summary {
+  position: relative;
+  anchor-name: --summary;
+
+  &::marker {
+    content: "";
+  }
+
+  /* chevron */
+  &::after {
+    content: "";
+    position: absolute;
+    position-anchor: --summary;
+    position-area: top end;
+
+    inset-block-start: 50%;
+    inset-inline-end: 0;
+    transform: translateY(-50%) rotate(45deg); /* ↓ */
+    transition: transform .25s ease;
+
+    width: .6rem;
+    height: .6rem;
+    border-right: 3px solid var(--color-secundario);
+    border-bottom: 3px solid var(--color-secundario);
+    transform-origin: center;
+  }
+}
+
+summary ol {
+    list-style: none;
+}
+/* abierto ↑ */
+details[open] summary::after {
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+/* Lista de Profesores */ 
+
+section[aria-labelledby='profesores'] ul {
+  width: 90%;
+  margin: 0 auto;   
+
+}
+.listaProfesores {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.card {
+    border: 1px solid var(--color-linea-bordes);
+    border-radius: 10px;
+    margin: 1rem;
+    background-color: var(--color-fondo-terciario);
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc(23% - 1rem);
+    box-sizing: border-box;
+}
+
+.card img{
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+    order: 1;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.card h3 {
+    order: 2;
+    margin-left: 1rem;
+    font-size: 1.5rem;
+}
+.card a {
+    order: 3;
+    margin: 1rem;
+}
+.card a::before {
+    content: "";
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    margin-inline-end: .2rem;
+    background-image: url('../img/linkedin.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    top: .15rem;
+}
+
+/* Calendario */
+section[aria-labelledby="calendario"] > *:not(h2) {
+  width: 90%;
+}
+section[aria-labelledby="calendario"] > p {
+  margin-left: 5%;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 1rem;
+}
+th, td {
+    padding: 1rem;
+    border: 1px solid var(--color-secundario);
+    box-sizing: border-box;
+}
+th[scope="col"] {
+    background-color: var(--color-secundario);
+    color: var(--color-terciario);
+}
+th[scope="row"] {
+    text-align: left;
+}
+td {
+    background-color: var(--color-fondo-terciario);
+    text-align: left;
+}
+
+
+/* Contacto */
+
+section[aria-labelledby="contacto"] > *:not(h2) {
+  width: 95%;
+  margin: 0 auto;   
+  text-align: left; 
+  display: block;
+
+}
+
+form label {
+    display: block;
+    margin: 1rem 0;
+}
+form input, textarea {
+    border: 1px solid var(--color-secundario);
+    border-radius: 5px;
+    padding: 1rem;
+    background-color: var(--color-fondo-terciario);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+form input[type="submit"]{
+    margin-top: 2rem;
+    background-color: var(--color-fondo-boton);
+    color: var(--color-fondo-principal);
+    padding: 1rem;
+    font-size: 1.2rem;
+    width: 100%;
+}
+
+footer {
+    background-color: var(--color-fondo-secundario);
+    color: var(--color-principal);
+    margin: 1rem;
+    padding: 2rem;
+}
+footer ul {
+    list-style: none;
+}
+footer ul li {
+    line-height: 2rem;
+}
+footer span {
+    padding-right: 0.5rem;
+}
+
+/* Clases para ocultar elementos  según dispositivo o navegación */ 
+
+:focus-visible {
+    --black: #0b0c0c;
+    --yellow: #fd0;
+
+    color: var(--black);
+    background-color: var(--yellow);
+    box-shadow: 0 -0.125em var(--yellow), 0 0.25em var(--black);
+    outline: 0.25em solid transparent;
+        outline-offset: 0.25em;
+
+  }
+
+
+.sr-only{
+    position: absolute; /* Lo saca del flujo normal */ 
+    width: 1px; /* Lo hace diminuto */ 
+    height: 1px; 
+    padding: 0; 
+    margin: -1px; /* Evita que se vea el borde */ 
+    overflow: hidden; /* Oculta lo que se desborde del 1x1px */ 
+    clip: rect(0, 0, 0, 0); /* Lo "recorta" (método clásico) */ 
+    white-space: nowrap; /* Evita saltos de línea */ 
+    border: 0;
+}
+
+.skip_navigation{
+     position: absolute; /* Lo saca del flujo normal */ 
+     clip: rect(0, 0, 0, 0); /* Lo "recorta" (método clásico) */
+     clip-path: inset(50%);
+     width: 1px; /* Lo hace diminuto */ 
+     height: 1px; 
+     overflow: hidden; /* Oculta lo que se desborde del 1x1px */ 
+     white-space: nowrap; /* Evita saltos de línea */ 
+}
+
+
+.skip_navigation:focus{
+     clip-path: inset(0%);            
+     clip: auto;
+     width: auto; 
+     height: auto; 
+     top: 0;
+     padding: 1rem;
+     background-color: rgb(255,251,0);
+}
+
+/* --- Configuración General Carrousel  --- */
+       .carousel {
+            position: relative;
+            max-width: 800px;
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* --- 3. ZONA DE CONTROLES (Accesible y Visible) --- */
+        .carousel-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Estilos de botones accesibles */
+        .control-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* FOCO VISIBLE (Crítico para navegación por teclado) */
+        .control-btn:focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+            border-color: var(--primary-color);
+        }
+
+        /* Estado presionado para el botón de pausa */
+        .control-btn[aria-pressed="true"] {
+            background-color: #dbeafe;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .slide-indicator {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        /* --- 4. ÁREA DE SCROLL (La magia de CSS Scroll Snap) --- */
+        .carousel-scroller {
+            overflow-x: auto;
+            overflow-y: hidden;
+            /* Scroll Snap Obligatorio en eje X */
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            
+            /* Ocultar barras de scroll nativas */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge */
+        }
+        
+        .carousel-scroller::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        /* Si el usuario prefiere reducir movimiento, quitamos el smooth scroll */
+        @media (prefers-reduced-motion: reduce) {
+            .carousel-scroller {
+                scroll-behavior: auto;
+            }
+        }
+
+        .carousel-track {
+            display: flex;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            width: 100%;
+        }
+
+        /* --- 5. TARJETAS (SLIDES) --- */
+        .carousel-slide {
+            flex: 0 0 100%; /* Ocupa el 100% del contenedor */
+            width: 100%;
+            scroll-snap-align: start; /* Se alinea al inicio */
+            
+            /* Estilos visuales del contenido */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+            box-sizing: border-box;
+        }
+
+        /* El foco en la tarjeta debe ser visible para saber qué estamos leyendo */
+        .carousel-slide:focus-visible {
+            outline: 4px solid var(--primary-color);
+            outline-offset: -4px;
+            background-color: #f0f9ff;
+        }
+
+        .slide-content {
+            padding: 2rem;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .slide-content p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #334155;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .autoria {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .autoria img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #ddd; /* Fallback si no hay imagen */
+        }
+
+        .autor {
+            font-style: normal !important;
+            font-weight: 700;
+            font-size: 1rem !important;
+            margin: 0 !important;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .autor span {
+            font-weight: 400;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+/* Formulario. Clases para mensajes de error */
+
+.mensaje-error {
+    color: red;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+  }
+  
+  input[aria-invalid="true"],   textarea[aria-invalid="true"] {
+    border: 2px solid red;
+    background-color: #ffe6e6;
+  }
+  
+  #resumenErrores {
+    color: red;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid red;
+    background-color: #ffe6e6;
+    display: none;
+  }
+  
+  #resumenErrores a {
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+/* --- Accesibilidad: Clase para ocultar visualmente --- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* --- Accesibilidad: Respetar preferencias de movimiento --- */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-scroller {
+    scroll-behavior: auto; /* Elimina el suavizado del scroll */
+  }
+}
